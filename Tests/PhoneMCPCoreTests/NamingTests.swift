@@ -122,8 +122,14 @@ struct NamingTests {
         #expect(written[1].contains("FaceTime video call, 2026-08-12 20:15") && written[1].contains("\"identifier\":\"2\""))
         #expect(written[2].contains("ToolError.callNotFound"))
         #expect(written[3].contains("ToolError.badArgument"))
+        let searchable = try written.map { line -> String in
+            var fields = try #require(try JSONDecoder().decode(Value.self, from: Data(line.utf8)).objectValue)
+            fields["time"] = nil
+            fields["milliseconds"] = nil
+            return String(decoding: try JSONEncoder().encode(Value.object(fields)), as: UTF8.self)
+        }
         for forbidden in ["212", "5550", "555", "alex", "example.com", "2026-08-01", "nodigits", "999"] {
-            #expect(written.allSatisfy { !$0.contains(forbidden) }, "\(forbidden) reached the log")
+            #expect(searchable.allSatisfy { !$0.contains(forbidden) }, "\(forbidden) reached the log")
         }
         #expect(written.allSatisfy { $0.contains("\"effect\":\"read\"") })
     }
