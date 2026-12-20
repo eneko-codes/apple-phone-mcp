@@ -98,6 +98,9 @@ public struct Format: Sendable {
         return Self.json(.object(fields))
     }
 
+    static let contactsNotice =
+        "The call history holds numbers, not contacts: look a number up with contacts_search_contacts."
+
     public func calls(
         _ rows: [StoredCall], total: Int, offset: Int, notices: [String]
     ) -> String {
@@ -108,11 +111,12 @@ public struct Format: Sendable {
                 + "system keeps, so an empty result does not prove that no call happened."
             : nil
         let body = Self.json(
-            .object([
-                "total": .int(total),
-                "calls": .array(
-                    rows.map { value($0, columns: CallColumn.listed, participants: $0.remoteParticipantHandles) }),
-            ]))
+            .object(
+                [
+                    "total": .int(total),
+                    "calls": .array(
+                        rows.map { value($0, columns: CallColumn.listed, participants: $0.remoteParticipantHandles) }),
+                ].merging(total == 0 ? [:] : ["names": .string(Self.contactsNotice)]) { $1 }))
         return ToolStandard.withNotices(
             notices + [position, nothing].compactMap { $0 }, body)
     }
@@ -127,6 +131,9 @@ public struct Format: Sendable {
             total: record.remoteParticipantHandles.count, things: "participants")
         return ToolStandard.withNotices(
             notices + [position].compactMap { $0 },
-            Self.json(value(record, columns: CallColumn.allCases, participants: participants)))
+            Self.json(
+                .object(
+                    (value(record, columns: CallColumn.allCases, participants: participants).objectValue ?? [:])
+                        .merging(["names": .string(Self.contactsNotice)]) { $1 })))
     }
 }

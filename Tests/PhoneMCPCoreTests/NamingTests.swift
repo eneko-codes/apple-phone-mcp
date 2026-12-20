@@ -109,10 +109,10 @@ struct NamingTests {
         let tools = PhoneTools(store: store, calendar: Fixtures.calendar)
         let handler = PhoneMCPServer.handler(tools: tools, log: { line in lines.withLock { $0.append(line) } })
         for request in [
-            #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"phone_list_calls","arguments":{"number":"+1 212 555 0101","from_date":"2026-08-01"}}}"#,
-            #"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"phone_get_call","arguments":{"call_id":2}}}"#,
-            #"{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"phone_get_call","arguments":{"call_id":999}}}"#,
-            #"{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"phone_list_calls","arguments":{"number":"nodigits here"}}}"#,
+            #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"phone_list_calls","arguments":{"number":"+1 212 555 0101","from_date":"2026-08-01"}}}"#,
+            #"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"phone_get_call","arguments":{"call_id":2}}}"#,
+            #"{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"phone_get_call","arguments":{"call_id":999}}}"#,
+            #"{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"phone_list_calls","arguments":{"number":"nodigits here"}}}"#,
         ] {
             _ = await handler.respond(to: request)
         }

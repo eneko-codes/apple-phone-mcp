@@ -224,7 +224,7 @@ struct FixtureDatabaseTests {
         }
         let whole = try await object(ToolCatalog.getName, ["call_id": 3])
         #expect(whole["ZLOCATION"] as? String == "Invented City")
-        #expect(Set(whole.keys.filter { !$0.hasSuffix(" in words") && !$0.hasSuffix(" is") && $0 != "name" }) == [
+        #expect(Set(whole.keys.filter { !$0.hasSuffix(" in words") && !$0.hasSuffix(" is") && $0 != "name" && $0 != "names" }) == [
             "Z_PK", "ZDATE", "ZDURATION", "ZORIGINATED", "ZANSWERED", "ZCALLTYPE", "ZADDRESS", "ZREAD",
             "ZNAME", "ZLOCATION", "ZISO_COUNTRY_CODE", "ZSERVICE_PROVIDER", "ZORIGINATINGDEVICENAME",
             "ZUNIQUE_ID", "ZDIDENABLETRANSLATION", "ZWASEMERGENCYCALL", "ZUSEDEMERGENCYVIDEOSTREAMING",
@@ -232,7 +232,7 @@ struct FixtureDatabaseTests {
         ])
         let page = try await object(ToolCatalog.listName, [:])
         let first = try #require((page["calls"] as? [[String: Any]])?.first)
-        #expect(Set(first.keys.filter { !$0.hasSuffix(" in words") && !$0.hasSuffix(" is") && $0 != "name" }) == [
+        #expect(Set(first.keys.filter { !$0.hasSuffix(" in words") && !$0.hasSuffix(" is") && $0 != "name" && $0 != "names" }) == [
             "Z_PK", "ZDATE", "ZDURATION", "ZORIGINATED", "ZANSWERED", "ZCALLTYPE", "ZADDRESS", "ZREAD",
             "Z_2REMOTEPARTICIPANTHANDLES",
         ])

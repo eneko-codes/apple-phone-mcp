@@ -162,11 +162,12 @@ struct PhoneToolsTests {
         let (text, isError) = await call(ToolCatalog.listName, store: stocked())
         #expect(!isError)
         let result = try json(text)
+        #expect(result["names"] as? String == Format.contactsNotice)
         #expect(result["total"] as? Int == 4)
         #expect(try ids(text) == [4, 3, 2, 1])
         let calls = try #require(result["calls"] as? [[String: Any]])
         let first = try #require(calls.first)
-        #expect(Set(first.keys.filter { !$0.hasSuffix(" in words") && !$0.hasSuffix(" is") && $0 != "name" }) == [
+        #expect(Set(first.keys.filter { !$0.hasSuffix(" in words") && !$0.hasSuffix(" is") && $0 != "name" && $0 != "names" }) == [
             "Z_PK", "ZDATE", "ZDURATION", "ZORIGINATED", "ZANSWERED", "ZCALLTYPE", "ZADDRESS", "ZREAD",
             "Z_2REMOTEPARTICIPANTHANDLES",
         ])
@@ -249,7 +250,7 @@ struct PhoneToolsTests {
         let (text, isError) = await call(ToolCatalog.getName, ["call_id": 9], store: store)
         #expect(!isError)
         let record = try json(text)
-        #expect(record.keys.filter { !$0.hasSuffix(" in words") && !$0.hasSuffix(" is") && $0 != "name" }.count == CallColumn.allCases.count + 1)
+        #expect(record.keys.filter { !$0.hasSuffix(" in words") && !$0.hasSuffix(" is") && $0 != "name" && $0 != "names" }.count == CallColumn.allCases.count + 1)
         #expect(record.keys.contains("ZORIGINATINGDEVICENAME") && record.keys.contains("ZWASEMERGENCYCALL"))
         #expect(record["Z_PK"] as? Int == 9)
         #expect(record["ZDATE"] as? String == "2026-08-12T20:15:00-04:00")

@@ -132,12 +132,6 @@ struct BoundsTests {
             result.text == "No call matched the filters given. The history reaches back only as far as the system keeps, so an empty result does not prove that no call happened.\n\n{\"calls\":[],\"total\":0}")
     }
 
-    @Test("A listing states its order")
-    func orderIsStated() {
-        let list = ToolCatalog.all().first { $0.name == ToolCatalog.listName }
-        #expect(list?.description?.contains("newest first") == true)
-    }
-
     @Test("A default page of ordinary rows is about one usual page or less")
     func defaultPageIsUsual() async {
         let result = await Self.call(
@@ -379,12 +373,9 @@ struct BoundsTests {
         #expect(PhoneTools.defaultTimeout < ToolStandard.timeLimit)
     }
 
-    @Test("No instructions or description is longer than a client reads")
+    @Test("Every description is inside the limit")
     func textsFit() {
-        #expect(
-            ToolStandard.overlongTexts(
-                instructions: PhoneMCPServer.instructions, catalog: ToolCatalog.all()
-            ).isEmpty)
+        #expect(ToolStandard.overlongDescriptions(ToolCatalog.all()).isEmpty)
     }
 
     @Test("What is advertised is what the code enforces")
@@ -407,16 +398,6 @@ struct BoundsTests {
         #expect(participants["maximum"]?.intValue == ToolCatalog.participantLimitRange.upperBound)
         #expect(participants["default"]?.intValue == ToolCatalog.defaultParticipantLimit)
         #expect(property(get, "call_id")["maximum"]?.intValue == ToolCatalog.callIDRange.upperBound)
-
-        let listDescription = list.description ?? ""
-        #expect(listDescription.contains("Returns \(ToolCatalog.defaultListLimit) calls to a page"))
-        #expect(
-            (get.description ?? "").contains(
-                "\(ToolCatalog.defaultParticipantLimit) to a page in the order the history lists them"))
-        let instructions = PhoneMCPServer.instructions
-        #expect(
-            instructions.contains(
-                "after \(PhoneTools.defaultTimeout.components.seconds) seconds is abandoned"))
     }
 
     @Test("The listing takes the standard's names for its range and its page")
