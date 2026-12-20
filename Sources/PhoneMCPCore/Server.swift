@@ -3,7 +3,7 @@ import Foundation
 public enum PhoneMCPServer {
 
     public static let name = "apple-phone-mcp"
-    public static let version = "1.0.0"
+    public static let version = "2.0.0"
 
     public static func run(
         store: any CallStore = SystemCallStore()
