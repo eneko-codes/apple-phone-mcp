@@ -35,15 +35,15 @@
   "tools": [
     {
       "name": "phone_status",
-      "description": "Checks whether this server can open the call history, a private database of the Phone app: access, how many calls and the span they cover, the columns it expected and did not find, and the path of the binary that needs access to ~/Library/Application Support/CallHistoryDB. Lists no calls."
+      "description": "Reports whether this server can read the Phone app's history of calls."
     },
     {
       "name": "phone_list_calls",
-      "description": "Lists calls one page at a time, newest first, each with its id (Z_PK), a name made of what the history holds and the date, the history's own columns ZDATE, ZDURATION, ZORIGINATED, ZANSWERED, ZCALLTYPE, ZADDRESS, ZREAD and the meaning of each code in words. Filters by from_date and to_date, direction, kind or number; limit and offset reach the rest."
+      "description": "Lists calls from the Phone app's history, newest first, filtered by date, direction, kind or number."
     },
     {
       "name": "phone_get_call",
-      "description": "Reads one call by its Z_PK from phone_list_calls: every column whose meaning is clear under its stored name, the meaning of each code in words, and the other parties of a group call a page at a time (limit and offset)."
+      "description": "Reads one record of the Phone app's history of calls."
     }
   ],
   "compatibility": {

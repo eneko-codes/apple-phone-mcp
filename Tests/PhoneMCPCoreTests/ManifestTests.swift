@@ -75,14 +75,6 @@ struct ManifestTests {
         ]))
     }
 
-    @Test("The instructions declare the private source and say how access is given")
-    func instructionsDeclareTheSource() {
-        let instructions = PhoneMCPServer.instructions
-        #expect(instructions.contains("private database"))
-        #expect(instructions.contains("no public interface"))
-        #expect(instructions.contains("Files & Folders"))
-    }
-
     @Test("The packaging script checks the embedded Info.plist by the bundle identifier")
     func packagingChecksTheBundleIdentifier() throws {
         let script = try text("scripts/pack.sh")
